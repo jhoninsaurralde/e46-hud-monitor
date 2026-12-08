@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <rect x="8" y="8" width="112" height="112" rx="18" fill="#14171c" stroke="#38bdf8" stroke-width="4" />
+  <circle cx="64" cy="68" r="34" fill="none" stroke="#2a303c" stroke-width="8" />
+  <path d="M 36 86 A 34 34 0 1 1 92 86" fill="none" stroke="#38bdf8" stroke-width="8" stroke-linecap="round" />
+  <path d="M 78 40 A 34 34 0 0 1 96 68" fill="none" stroke="#f59e0b" stroke-width="8" stroke-linecap="round" />
+  <line x1="64" y1="68" x2="82" y2="48" stroke="#ef4444" stroke-width="5" stroke-linecap="round" />
+  <circle cx="64" cy="68" r="6" fill="#e5e7eb" />
+  <text x="64" y="28" text-anchor="middle" fill="#9ca3af" font-family="monospace" font-size="13" font-weight="bold">E46 K-LINE</text>
+</svg>

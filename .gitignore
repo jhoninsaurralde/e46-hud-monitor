@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+venv/
+.venv/
+env/
+
+# Configuración local del usuario
+e46_hud_anchors.json
+
+# Logs y CSV generados
+*.log
+*.csv
+
+# Sistema
+.DS_Store
+Thumbs.db
