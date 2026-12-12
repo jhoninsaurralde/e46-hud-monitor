@@ -1450,6 +1450,24 @@ class TuningPanel(QFrame):
         self.closed_window.emit()
         super().closeEvent(event)
 
+def _resolve_e46_bg_path():
+    candidates = []
+    meipass = getattr(sys, "_MEIPASS", None)
+    if meipass:
+        candidates.append(Path(meipass) / "e46_hud_bg.png")
+    candidates.append(Path(__file__).resolve().parent / "e46_hud_bg.png")
+    candidates.append(Path.home() / "e46_monitor_v1.0/e46_hud_bg.png")
+    candidates.append(Path.home() / ".local/share/e46-monitor/e46_hud_bg.png")
+    candidates.append(BG_IMAGE_PATH)
+    for c in candidates:
+        try:
+            if c and Path(c).is_file():
+                return str(c)
+        except Exception:
+            pass
+    return ""
+
+
 class E46HudCanvas(QWidget):
     def __init__(self, main_win):
         super().__init__(main_win)
@@ -1525,12 +1543,10 @@ class E46HudCanvas(QWidget):
         self.anim_timer.start(33)
 
     def _load_bg(self):
-        if BG_IMAGE_PATH.exists():
-            pm = QPixmap(str(BG_IMAGE_PATH))
-            if not pm.isNull():
-                self.bg_pixmap = pm
-            else:
-                self.bg_pixmap = None
+        resolved = _resolve_e46_bg_path()
+        if resolved:
+            pm = QPixmap(resolved)
+            self.bg_pixmap = pm if not pm.isNull() else None
         else:
             self.bg_pixmap = None
 
@@ -2406,6 +2422,7 @@ class E46HudCanvas(QWidget):
             event.accept()
             return
         super().mouseReleaseEvent(event)
+
 
 
 class MainWindow(QMainWindow):

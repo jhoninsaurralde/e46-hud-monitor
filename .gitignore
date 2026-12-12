@@ -16,3 +16,10 @@ e46_hud_anchors.json
 # Sistema
 .DS_Store
 Thumbs.db
+
+# Build artifacts & AppImage binaries
+*.AppImage
+build/
+dist/
+*.AppDir/
+*.spec
