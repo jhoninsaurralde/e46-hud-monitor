@@ -116,6 +116,39 @@ COLOR_DIM = QColor(30, 58, 82)
 COLOR_TEXT = QColor(220, 240, 255)
 COLOR_TEXT_DIM = QColor(125, 165, 195)
 
+SKINS = {
+    "default": {
+        "name": "DEFAULT",
+        "bg_top": "#070c14",
+        "bg_bot": "#0b1320",
+        "panel_bg": "rgba(10, 18, 30, 195)",
+        "panel_border": "rgba(0, 240, 255, 95)",
+        "accent_primary": "#00f0ff",
+        "accent_secondary": "#ff9114",
+        "text_main": "#e8f4fc",
+        "text_muted": "#8fb2c9",
+        "chrome_hi": "rgba(180, 235, 255, 70)",
+        "chrome_lo": "rgba(4, 9, 16, 210)",
+    },
+    "metaheart_y2k": {
+        "name": "METAHEART Y2K",
+        "bg_top": "#090714",
+        "bg_bot": "#170c26",
+        "panel_bg": "rgba(22, 14, 38, 205)",
+        "panel_border": "#e8eeff",
+        "accent_primary": "#ff2a9d",
+        "accent_secondary": "#67f5ff",
+        "text_main": "#f7f9ff",
+        "text_muted": "#b8b4d9",
+        "chrome_hi": "rgba(255, 255, 255, 155)",
+        "chrome_lo": "rgba(10, 6, 20, 225)",
+    },
+}
+
+def get_active_skin(layout_cfg: dict) -> dict:
+    key = str(layout_cfg.get("skin", "default") or "default")
+    return SKINS.get(key, SKINS["default"])
+
 DEFAULT_LAYOUT = {
   "win_geom": [
     1023,
@@ -132,6 +165,7 @@ DEFAULT_LAYOUT = {
     0.53
   ],
   "alerts_enabled": True,
+  "skin": "default",
   "style": {
     "hero_ratio": 0.535,
     "car_scale": 1.74,
@@ -877,6 +911,40 @@ class TopControlBar(QWidget):
         super().mouseReleaseEvent(event)
 
 
+
+def _make_win_control_bar(parent, on_minimize, on_close, accent="#00f0ff"):
+    bar = QWidget(parent)
+    bar.setAttribute(Qt.WA_StyledBackground, True)
+    bar.setStyleSheet("background: transparent; border: none;")
+    lay = QHBoxLayout(bar)
+    lay.setContentsMargins(0, 0, 0, 0)
+    lay.setSpacing(4)
+
+    btn_min = QPushButton("_", bar)
+    btn_min.setFixedSize(24, 22)
+    btn_min.setToolTip("Minimizar")
+    btn_min.setStyleSheet(
+        f"QPushButton {{ background: rgba(14, 24, 38, 210); color: {accent}; "
+        f"border: 1px solid rgba(255, 255, 255, 45); font-size: 11px; font-weight: bold; padding: 0; }}"
+        f"QPushButton:hover {{ background: rgba(255, 255, 255, 30); border: 1px solid {accent}; }}"
+    )
+    btn_min.clicked.connect(on_minimize)
+
+    btn_cls = QPushButton("X", bar)
+    btn_cls.setFixedSize(24, 22)
+    btn_cls.setToolTip("Cerrar")
+    btn_cls.setStyleSheet(
+        "QPushButton { background: rgba(38, 14, 22, 210); color: #ff5c77; "
+        "border: 1px solid rgba(255, 92, 119, 85); font-size: 11px; font-weight: bold; padding: 0; }"
+        "QPushButton:hover { background: rgba(255, 55, 90, 170); color: #ffffff; border: 1px solid #ff5c77; }"
+    )
+    btn_cls.clicked.connect(on_close)
+
+    lay.addWidget(btn_min)
+    lay.addWidget(btn_cls)
+    bar.adjustSize()
+    return bar
+
 def _make_box(title):
     box = QFrame()
     box.setSizePolicy(QSizePolicy.Preferred, QSizePolicy.Maximum)
@@ -989,7 +1057,8 @@ class TuningPanel(QFrame):
     }
 
     def __init__(self, main_win):
-        super().__init__(None, Qt.Window)
+        super().__init__(None, Qt.Window | Qt.FramelessWindowHint)
+        self._win_drag_pos = None
         self.main_win = main_win
         self._edit_boxes_mode = False
         self.setWindowTitle("EDITOR DEL HUD // E46-320i [F6]")
@@ -1037,6 +1106,10 @@ class TuningPanel(QFrame):
         hdr = QLabel("EDITOR HUD E46 — ARRASTRÁ CALLOUTS O AJUSTÁ PARÁMETROS")
         hdr.setStyleSheet("color: #ff9114; font-weight: bold; font-size: 10px;")
 
+        self.btn_skin = QPushButton("SKIN: DEFAULT")
+        self.btn_skin.clicked.connect(self.main_win.toggle_skin)
+        top_row.addWidget(self.btn_skin)
+
         self.btn_move_boxes = QPushButton("MOVER CUADROS: OFF")
         self.btn_move_boxes.setCheckable(True)
         self.btn_move_boxes.clicked.connect(self._toggle_move_boxes)
@@ -1048,6 +1121,8 @@ class TuningPanel(QFrame):
         top_row.addStretch()
         top_row.addWidget(self.btn_move_boxes)
         top_row.addWidget(self.btn_close)
+        self._tp_win_controls = _make_win_control_bar(self, self.showMinimized, self.close, accent='#ff9114')
+        top_row.addWidget(self._tp_win_controls)
         root.addLayout(top_row)
 
         scroll = QScrollArea(self)
@@ -1324,6 +1399,28 @@ class TuningPanel(QFrame):
             sb.blockSignals(False)
         self._apply_box_geometries()
 
+    def mousePressEvent(self, event):
+        if not self._edit_boxes_mode and event.button() == Qt.LeftButton:
+            self._win_drag_pos = event.globalPosition().toPoint() - self.frameGeometry().topLeft()
+            event.accept()
+            return
+        super().mousePressEvent(event)
+
+    def mouseMoveEvent(self, event):
+        if not self._edit_boxes_mode and self._win_drag_pos is not None and (event.buttons() & Qt.LeftButton):
+            self.move(event.globalPosition().toPoint() - self._win_drag_pos)
+            event.accept()
+            return
+        super().mouseMoveEvent(event)
+
+    def mouseReleaseEvent(self, event):
+        if self._win_drag_pos is not None:
+            self._win_drag_pos = None
+            self._capture_editor_geom()
+            event.accept()
+            return
+        super().mouseReleaseEvent(event)
+
     def _capture_editor_geom(self):
         g = self.geometry()
         boxes = self.main_win.layout_cfg.setdefault("editor_boxes", {})
@@ -1550,6 +1647,7 @@ class E46HudCanvas(QWidget):
         return (time.time() - self.last_sample_ts) > WATCHDOG_TIMEOUT_S
 
     def paintEvent(self, e):
+        sk = get_active_skin(self.main_win.layout_cfg)
         p = QPainter(self)
         p.setRenderHint(QPainter.Antialiasing)
         p.setRenderHint(QPainter.TextAntialiasing)
@@ -1624,6 +1722,19 @@ class E46HudCanvas(QWidget):
             p.drawText(QRectF(14, h - 20, w - 28, 16), Qt.AlignRight | Qt.AlignVCenter, "MODO MOVER ACTIVO")
 
         p.end()
+        if self.main_win.layout_cfg.get('skin') == 'metaheart_y2k':
+            _w, _h = self.width(), self.height()
+            _grad = QLinearGradient(0.0, 0.0, float(_w), float(_h))
+            _grad.setColorAt(0.0, QColor(255, 42, 157, 26))
+            _grad.setColorAt(0.5, QColor(103, 245, 255, 16))
+            _grad.setColorAt(1.0, QColor(215, 230, 255, 28))
+            _p = QPainter(self)
+            _p.fillRect(0, 0, _w, _h, _grad)
+            _p.setPen(QPen(QColor(235, 242, 255, 165), 2.0))
+            _p.drawRect(3, 3, max(1, _w - 6), max(1, _h - 6))
+            _p.setPen(QPen(QColor(255, 42, 157, 130), 1.0))
+            _p.drawRect(7, 7, max(1, _w - 14), max(1, _h - 14))
+            _p.end()
 
     def _bg(self, p, w, h, hero, st):
         p.fillRect(0, 0, w, h, COLOR_BG)
@@ -2300,6 +2411,10 @@ class E46HudCanvas(QWidget):
 class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
+        self.setWindowFlags(self.windowFlags() | Qt.FramelessWindowHint)
+        self._main_drag_pos = None
+        self._mw_win_controls = _make_win_control_bar(self, self.showMinimized, self.close, accent='#00f0ff')
+        self._position_mw_controls()
         self.setWindowTitle("E46-320i // HUD K-Line Telemetry")
         load_custom_fonts()
 
@@ -2437,6 +2552,34 @@ class MainWindow(QMainWindow):
         self.tuning.lbl_copy_status.setText(f"Backup creado: {bkp_path.name}")
         self.canvas.push_log("OK", f"backup -> {bkp_path.name}")
 
+    def toggle_skin(self):
+        cur = str(self.layout_cfg.get("skin", "default") or "default")
+        nxt = "metaheart_y2k" if cur != "metaheart_y2k" else "default"
+        self.layout_cfg["skin"] = nxt
+        self._apply_skin_to_ui()
+        QTimer.singleShot(400, lambda: self.auto_scan_and_connect("startup"))
+        save_layout_file_atomic(self.layout_cfg)
+        if hasattr(self, "canvas"):
+            self.canvas.push_log("INFO", f"skin activa: {SKINS[nxt]['name']}")
+            self.canvas.update()
+
+    def _apply_skin_to_ui(self):
+        sk = get_active_skin(self.layout_cfg)
+        if hasattr(self, "btn_skin"):
+            self.btn_skin.setText(f"SKIN: {sk['name']}")
+            if self.layout_cfg.get("skin") == "metaheart_y2k":
+                self.btn_skin.setStyleSheet(
+                    "QPushButton { background: qlineargradient(x1:0,y1:0,x2:1,y2:1, stop:0 rgba(255,42,157,95), stop:1 rgba(103,245,255,75)); "
+                    "color: #ffffff; border: 1px solid #ffffff; padding: 3px 8px; font-size: 10px; font-weight: bold; }"
+                )
+            else:
+                self.btn_skin.setStyleSheet(
+                    "QPushButton { background: rgba(0, 240, 255, 35); color: #00f0ff; "
+                    "border: 1px solid #00f0ff; padding: 3px 8px; font-size: 10px; font-weight: bold; }"
+                )
+        if hasattr(self, "tuning") and hasattr(self.tuning, "btn_skin"):
+            self.tuning.btn_skin.setText(f"SKIN: {sk['name']}")
+
     def save_current_as_base(self):
         self._sync_all_geometries()
         save_layout_file_atomic(self.layout_cfg)
@@ -2467,6 +2610,22 @@ class MainWindow(QMainWindow):
             cb.setText(code_txt)
         self.tuning.lbl_copy_status.setText("Código completo copiado al portapapeles.")
         self.canvas.push_log("OK", "código completo copiado")
+
+    def _position_mw_controls(self):
+        if hasattr(self, "_mw_win_controls"):
+            self._mw_win_controls.adjustSize()
+            x = max(4, self.width() - self._mw_win_controls.width() - 8)
+            y = 6
+            self._mw_win_controls.move(x, y)
+            self._mw_win_controls.raise_()
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        self._position_mw_controls()
+        if hasattr(self, "layout_cfg"):
+            self.layout_cfg["win_geom"] = [int(self.x()), int(self.y()), int(self.width()), int(self.height())]
+            if hasattr(self, "_move_save_timer"):
+                self._move_save_timer.start(300)
 
     def moveEvent(self, e):
         super().moveEvent(e)
@@ -2648,6 +2807,95 @@ class MainWindow(QMainWindow):
             self.showNormal()
         else:
             self.showFullScreen()
+
+    def mousePressEvent(self, event):
+        if event.button() == Qt.LeftButton:
+            child = self.childAt(event.position().toPoint())
+            if child is not None and hasattr(self, "_mw_win_controls") and self._mw_win_controls.isAncestorOf(child):
+                super().mousePressEvent(event)
+                return
+            self._main_drag_pos = event.globalPosition().toPoint() - self.frameGeometry().topLeft()
+        super().mousePressEvent(event)
+
+    def mouseMoveEvent(self, event):
+        if self._main_drag_pos is not None and (event.buttons() & Qt.LeftButton):
+            self.move(event.globalPosition().toPoint() - self._main_drag_pos)
+        super().mouseMoveEvent(event)
+
+    def mouseReleaseEvent(self, event):
+        if self._main_drag_pos is not None:
+            self._main_drag_pos = None
+            self.layout_cfg["win_geom"] = [int(self.x()), int(self.y()), int(self.width()), int(self.height())]
+            save_layout_file_atomic(self.layout_cfg)
+        super().mouseReleaseEvent(event)
+
+    def _find_usb_serial_ports(self):
+        ports = []
+        for dev in sorted(glob.glob("/dev/serial/by-id/*")):
+            if dev and dev not in ports:
+                ports.append(dev)
+        try:
+            from serial.tools import list_ports
+            found = list(list_ports.comports())
+            found.sort(key=lambda info: (
+                0 if ("ftdi" in (info.manufacturer or "").lower() or "ftdi" in (info.description or "").lower()) else (
+                1 if ("usb" in (info.device or "").lower() or "serial" in (info.description or "").lower()) else 2
+                ),
+                info.device or ""
+            ))
+            for info in found:
+                dev = getattr(info, "device", "") or ""
+                if dev and dev not in ports:
+                    ports.append(dev)
+        except Exception:
+            pass
+        for pat in ("/dev/ttyUSB*", "/dev/ttyACM*"):
+            for dev in sorted(glob.glob(pat)):
+                if dev not in ports:
+                    ports.append(dev)
+        return ports
+
+    def auto_scan_and_connect(self, reason="F1"):
+        candidates = self._find_usb_serial_ports()
+        if hasattr(self, "canvas"):
+            self.canvas.push_log("INFO", f"auto-scan USB ({reason}): {len(candidates)} puerto(s)")
+        if not candidates:
+            if hasattr(self, "canvas"):
+                self.canvas.push_log("WARN", "no se detectó ningún puerto USB serie")
+            return False
+
+        for dev in candidates:
+            try:
+                for attr in ("cmb_port", "cb_port", "port_combo", "combo_port"):
+                    w = getattr(self, attr, None)
+                    if w is not None and hasattr(w, "findText") and hasattr(w, "setCurrentIndex"):
+                        idx = w.findText(dev)
+                        if idx >= 0:
+                            w.setCurrentIndex(idx)
+                if hasattr(self, "port"):
+                    self.port = dev
+
+                for mname in ("connect_serial", "connect_port", "start_monitoring", "start_scan", "toggle_connection", "on_connect"):
+                    fn = getattr(self, mname, None)
+                    if callable(fn):
+                        try:
+                            fn(dev)
+                        except TypeError:
+                            fn()
+                        if hasattr(self, "canvas"):
+                            self.canvas.push_log("OK", f"USB detectado e iniciado en {dev}")
+                        return True
+            except Exception as e:
+                if hasattr(self, "canvas"):
+                    self.canvas.push_log("WARN", f"falló {dev}: {e}")
+        return False
+
+    def keyPressEvent(self, event):
+        if event.key() == Qt.Key_F1:
+            self.auto_scan_and_connect("F1")
+            event.accept()
+            return
+        super().keyPressEvent(event)
 
     def closeEvent(self, e):
         self._sync_all_geometries()
