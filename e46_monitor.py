@@ -159,16 +159,120 @@ SKINS = {
     },
     "arasaka": {
         "name": "ARASAKA CORP",
-        "bg_top": "#08080A",
-        "bg_bot": "#181A1F",
-        "panel_bg": "rgba(24, 26, 31, 215)",
-        "panel_border": "#D91628",
-        "accent_primary": "#D91628",
-        "accent_secondary": "#9E0B19",
-        "text_main": "#EAEAEA",
-        "text_muted": "#3F444D",
-        "chrome_hi": "rgba(234, 234, 234, 130)",
-        "chrome_lo": "rgba(8, 8, 10, 225)",
+        "bg_top": "#000000",
+        "bg_bot": "#0b0e14",
+        "panel_bg": "rgba(6, 8, 12, 235)",
+        "panel_border": "rgba(255, 26, 46, 230)",
+        "accent_primary": "#ff1a2e",
+        "accent_secondary": "#c8102e",
+        "text_main": "#eef2f7",
+        "text_muted": "#8a94a6",
+        "chrome_hi": "rgba(230, 238, 248, 190)",
+        "chrome_lo": "rgba(0, 0, 0, 245)",
+    },
+    "kang_tao": {
+        "name": "KANG TAO",
+        "bg_top": "#0a0c10",
+        "bg_bot": "#12161f",
+        "panel_bg": "rgba(15, 19, 28, 200)",
+        "panel_border": "rgba(255, 107, 0, 110)",
+        "accent_primary": "#ff6b00",
+        "accent_secondary": "#f5d042",
+        "text_main": "#f4f6fa",
+        "text_muted": "#9aa6b8",
+        "chrome_hi": "rgba(255, 208, 120, 75)",
+        "chrome_lo": "rgba(6, 8, 12, 220)",
+    },
+    "trauma_team": {
+        "name": "TRAUMA TEAM",
+        "bg_top": "#ffffff",
+        "bg_bot": "#e8f1f5",
+        "panel_bg": "rgba(248, 252, 255, 235)",
+        "panel_border": "rgba(0, 168, 178, 230)",
+        "accent_primary": "#00a8b2",
+        "accent_secondary": "#ff7a00",
+        "text_main": "#0b2a33",
+        "text_muted": "#4d6f7a",
+        "chrome_hi": "rgba(255, 70, 70, 200)",
+        "chrome_lo": "rgba(10, 20, 24, 235)",
+    },
+    "militech": {
+        "name": "MILITECH",
+        "bg_top": "#0a140a",
+        "bg_bot": "#16240f",
+        "panel_bg": "rgba(14, 24, 12, 220)",
+        "panel_border": "rgba(160, 255, 80, 190)",
+        "accent_primary": "#a6ff2e",
+        "accent_secondary": "#ffd166",
+        "text_main": "#f0ffe2",
+        "text_muted": "#8fb070",
+        "chrome_hi": "rgba(200, 255, 140, 160)",
+        "chrome_lo": "rgba(4, 8, 2, 235)",
+    },
+    "netwatch": {
+        "name": "NETWATCH",
+        "bg_top": "#000814",
+        "bg_bot": "#001a3a",
+        "panel_bg": "rgba(0, 14, 36, 225)",
+        "panel_border": "rgba(0, 140, 255, 210)",
+        "accent_primary": "#0088ff",
+        "accent_secondary": "#ffb000",
+        "text_main": "#cfeaff",
+        "text_muted": "#5c93c4",
+        "chrome_hi": "rgba(60, 170, 255, 200)",
+        "chrome_lo": "rgba(0, 4, 12, 240)",
+    },
+    "biotechnica": {
+        "name": "BIOTECHNICA",
+        "bg_top": "#060e0a",
+        "bg_bot": "#0b1912",
+        "panel_bg": "rgba(9, 21, 15, 202)",
+        "panel_border": "rgba(56, 224, 123, 105)",
+        "accent_primary": "#38e07b",
+        "accent_secondary": "#e2f1e7",
+        "text_main": "#eaf7ef",
+        "text_muted": "#8ab09a",
+        "chrome_hi": "rgba(170, 245, 200, 75)",
+        "chrome_lo": "rgba(4, 10, 7, 220)",
+    },
+    "maxtac": {
+        "name": "MAXTAC",
+        "bg_top": "#000000",
+        "bg_bot": "#000000",
+        "panel_bg": "rgba(0, 0, 0, 235)",
+        "panel_border": "rgba(0, 170, 255, 220)",
+        "accent_primary": "#00aaff",
+        "accent_secondary": "#00aaff",
+        "text_main": "#00aaff",
+        "text_muted": "#0080cc",
+        "chrome_hi": "rgba(0, 170, 255, 190)",
+        "chrome_lo": "rgba(0, 0, 0, 245)",
+    },
+    "breakcore": {
+        "name": "BREAKCORE GLITCH",
+        "bg_top": "#120018",
+        "bg_bot": "#1e0030",
+        "panel_bg": "rgba(24, 0, 40, 220)",
+        "panel_border": "rgba(255, 0, 200, 220)",
+        "accent_primary": "#ff00c8",
+        "accent_secondary": "#00ff9c",
+        "text_main": "#eaff00",
+        "text_muted": "#9a4dff",
+        "chrome_hi": "rgba(0, 255, 156, 200)",
+        "chrome_lo": "rgba(10, 0, 20, 240)",
+    },
+    "maelstrom": {
+        "name": "MAELSTROM",
+        "bg_top": "#160204",
+        "bg_bot": "#2a060b",
+        "panel_bg": "rgba(26, 8, 10, 220)",
+        "panel_border": "rgba(255, 42, 58, 200)",
+        "accent_primary": "#ff1e3c",
+        "accent_secondary": "#ff8a3d",
+        "text_main": "#ffe6ea",
+        "text_muted": "#c46a7a",
+        "chrome_hi": "rgba(255, 90, 110, 180)",
+        "chrome_lo": "rgba(8, 0, 2, 235)",
     },
 }
 
@@ -238,7 +342,7 @@ DEFAULT_LAYOUT = {
     "b2": [242, 8, 226, 152],
     "b3": [476, 8, 232, 152],
     "b4": [8, 192, 226, 152],
-    "b7": [8, 352, 226, 220],
+    "b7": [8, 448, 226, 220],
     "b5": [242, 192, 226, 152],
     "b6": [476, 192, 232, 224],
     "right_box": [716, 8, 212, 275]
@@ -318,6 +422,7 @@ DEFAULT_LAYOUT = {
     }
   }
 }
+
 PHASES = [
     {
         "num": "01",
@@ -779,11 +884,29 @@ class WorkerThread(QThread):
                     k.close()
                 if self.running:
                     self.reconnect_attempts += 1
-                    self.status_signal.emit(f"RECONECTANDO ({self.reconnect_attempts})")
-                    self.log_signal.emit(
-                        f"Reintentando en {RECONNECT_DELAY_S}s (intento {self.reconnect_attempts})"
-                    )
-                    time.sleep(RECONNECT_DELAY_S)
+                    if self.reconnect_attempts >= 3:
+                        self.status_signal.emit("ESPERANDO IGNICIÓN")
+                        self.log_signal.emit(
+                            f"Sin respuesta tras {self.reconnect_attempts} intentos. "
+                            f"Posible motor apagado. Reintento cada 30s."
+                        )
+                        if not os.path.exists(self.port):
+                            while self.running and not os.path.exists(self.port):
+                                time.sleep(1)
+                        else:
+                            time.sleep(30)
+                    else:
+                        delay = min(30, 2 ** min(self.reconnect_attempts, 4))
+                        self.status_signal.emit(f"RECONECTANDO ({self.reconnect_attempts}) en {delay}s")
+                        self.log_signal.emit(
+                            f"Reintentando en {delay}s (intento {self.reconnect_attempts})"
+                        )
+                        if not os.path.exists(self.port):
+                            self.log_signal.emit(f"Puerto {self.port} no existe, esperando reconexión...")
+                            while self.running and not os.path.exists(self.port):
+                                time.sleep(1)
+                        else:
+                            time.sleep(delay)
             finally:
                 if k:
                     k.close()
@@ -968,7 +1091,7 @@ class TopControlBar(QWidget):
             ]
             row2_items = [
         self.btn_tune, self.btn_orient,
-                self.btn_reload, self.btn_copy, self.btn_reset,
+                self.btn_reload, self.btn_copy, self.btn_appimage, self.btn_reset,
                 self.chk_alerts, self.chk_txrx,
             ]
             for w in row1_items:
@@ -1168,13 +1291,15 @@ class TuningPanel(QFrame):
     closed_window = Signal()
 
     DEFAULT_BOX_RECTS = {
-        "b1": [8, 8, 226, 176],
-        "b2": [242, 8, 226, 152],
-        "b3": [476, 8, 232, 152],
-        "b4": [8, 192, 226, 152],
-        "b5": [242, 192, 226, 152],
-        "b6": [476, 192, 232, 224],
-        "right_box": [716, 8, 212, 275],
+        "b1": [8, 8, 224, 152],
+        "b2": [240, 8, 224, 152],
+        "b3": [472, 8, 224, 152],
+        "b4": [8, 168, 224, 152],
+        "b5": [240, 168, 224, 152],
+        "b6": [472, 168, 224, 152],
+        "b7": [8, 328, 224, 152],
+        "b8": [240, 328, 224, 152],
+        "right_box": [704, 8, 224, 472],
     }
 
     def __init__(self, main_win):
@@ -1310,43 +1435,43 @@ class TuningPanel(QFrame):
         self.b5.form.addRow("Ancho dW:", self.sp_ts_w)
         self.b5.form.addRow("Alto dH:", self.sp_ts_h)
 
-        self.b6 = _DraggableBox("b6", "6 · TEXTOS Y VENTANA", self.canvas_area)
+        from PySide6.QtWidgets import QFormLayout
+        self.b6 = _DraggableBox("b6", "6 · TEXTOS", self.canvas_area)
         self.sp_val_size = self._dspin(st.get("metric_val_size", 0.44), 0.12, 0.55, 0.01)
         self.sp_lbl_size = self._dspin(st.get("metric_lbl_size", 0.30), 0.10, 0.45, 0.01)
         self.sp_pt_size = self._dspin(st.get("panel_title_size", 0.40), 0.18, 0.75, 0.01)
         self.sp_text_gap = self._dspin(st.get("metric_text_gap", -0.5), -6.0, 18.0, 0.5)
         self.sp_gap_shift = self._dspin(st.get("col_gap_shift", 11.0), -50.0, 50.0, 1.0)
-        self.sp_win_w = self._dspin(wg[2] if len(wg) > 2 else 640, 520, 2560, 10.0)
-        self.sp_win_h = self._dspin(wg[3] if len(wg) > 3 else 839, 520, 1600, 10.0)
-        try:
-            from PySide6.QtWidgets import QFormLayout
-            self.b6.form.setFieldGrowthPolicy(QFormLayout.FieldsStayAtSizeHint)
-        except Exception:
-            pass
+        self.b6.form.setFieldGrowthPolicy(QFormLayout.ExpandingFieldsGrow)
         self.b6.form.addRow("Valores:", self.sp_val_size)
         self.b6.form.addRow("Etiquetas:", self.sp_lbl_size)
         self.b6.form.addRow("Títulos:", self.sp_pt_size)
         self.b6.form.addRow("Sep. txt:", self.sp_text_gap)
         self.b6.form.addRow("Sep. col:", self.sp_gap_shift)
+
+        # NUEVA CAJA b8: TAMAÑOS DE VENTANA Y EDITOR
+        self.b8 = _DraggableBox("b8", "8 · VENTANA Y EDITOR", self.canvas_area)
+        self.sp_win_w = self._dspin(wg[2] if len(wg) > 2 else 640, 520, 2560, 10.0)
+        self.sp_win_h = self._dspin(wg[3] if len(wg) > 3 else 839, 520, 1600, 10.0)
         self.sp_ed_w = self._dspin(float(self.width()), 480.0, 2560.0, 20.0)
         self.sp_ed_h = self._dspin(float(self.height()), 280.0, 1600.0, 20.0)
         self.sp_ed_w.valueChanged.connect(self._on_editor_size_changed)
         self.sp_ed_h.valueChanged.connect(self._on_editor_size_changed)
-
-        self.b6.form.addRow("Ancho HUD:", self.sp_win_w)
-        self.b6.form.addRow("Alto HUD:", self.sp_win_h)
-        self.b6.form.addRow("Ancho ed.:", self.sp_ed_w)
-        self.b6.form.addRow("Alto ed.:", self.sp_ed_h)
+        self.b8.form.setFieldGrowthPolicy(QFormLayout.ExpandingFieldsGrow)
+        self.b8.form.addRow("Ancho HUD:", self.sp_win_w)
+        self.b8.form.addRow("Alto HUD:", self.sp_win_h)
+        self.b8.form.addRow("Ancho ed.:", self.sp_ed_w)
+        self.b8.form.addRow("Alto ed.:", self.sp_ed_h)
 
         crn = cfg.get("corners", [0.0, 0.0, 18.0, 0.0, 0.0])
         if not isinstance(crn, (list, tuple)) or len(crn) < 5:
             crn = [0.0, 0.0, 18.0, 0.0, 0.0]
         self.b7 = _DraggableBox("b7", "7 · ESQUINAS HUD", self.canvas_area)
-        self.b7.outer.setContentsMargins(7, 6, 7, 6)
-        self.b7.outer.setSpacing(3)
+        self.b7.outer.setContentsMargins(7, 6, 7, 7)
+        self.b7.outer.setSpacing(5)
         self.b7.form.setContentsMargins(0, 2, 0, 0)
-        self.b7.form.setSpacing(3)
-        self.b7.form.setVerticalSpacing(3)
+        self.b7.form.setHorizontalSpacing(6)
+        self.b7.form.setVerticalSpacing(2)
         self.sp_corner_dx = self._dspin(crn[0], -120.0, 120.0, 1.0)
         self.sp_corner_dy = self._dspin(crn[1], -120.0, 120.0, 1.0)
         self.sp_corner_len = self._dspin(crn[2], 4.0, 60.0, 1.0)
@@ -1357,6 +1482,45 @@ class TuningPanel(QFrame):
         self.b7.form.addRow("Largo esq:", self.sp_corner_len)
         self.b7.form.addRow("Sep. X:", self.sp_corner_sep_x)
         self.b7.form.addRow("Sep. Y:", self.sp_corner_sep_y)
+
+        def _sync_boxes_symmetry():
+            ref = self.b4 if hasattr(self, "b4") else (self.b5 if hasattr(self, "b5") else None)
+            if ref is None:
+                return
+            ref_om = ref.outer.contentsMargins()
+            ref_osp = ref.outer.spacing()
+            ref_fm = ref.form.contentsMargins()
+            ref_fh = max(8, ref.form.horizontalSpacing())
+            ref_fv = max(6, ref.form.verticalSpacing())
+            lbl_w = 82
+
+            boxes = [
+                getattr(self, name, None)
+                for name in ("b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8", "right_box")
+            ]
+            for box in boxes:
+                if box is None or not hasattr(box, "outer") or not hasattr(box, "form"):
+                    continue
+                box.outer.setContentsMargins(ref_om.left(), ref_om.top(), ref_om.right(), ref_om.bottom())
+                box.outer.setSpacing(ref_osp)
+                box.form.setContentsMargins(ref_fm.left(), ref_fm.top(), ref_fm.right(), ref_fm.bottom())
+                box.form.setHorizontalSpacing(ref_fh)
+                box.form.setVerticalSpacing(ref_fv)
+                box.form.setFieldGrowthPolicy(QFormLayout.ExpandingFieldsGrow)
+                box.form.setRowWrapPolicy(QFormLayout.DontWrapRows)
+                for r in range(box.form.rowCount()):
+                    l_it = box.form.itemAt(r, QFormLayout.LabelRole)
+                    if l_it and l_it.widget():
+                        l_it.widget().setMinimumWidth(lbl_w)
+                        l_it.widget().setMaximumWidth(lbl_w)
+                    f_it = box.form.itemAt(r, QFormLayout.FieldRole)
+                    if f_it and f_it.widget():
+                        w = f_it.widget()
+                        w.setMinimumWidth(64)
+                        w.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
+
+        self._sync_boxes_symmetry = _sync_boxes_symmetry
+        self._sync_boxes_symmetry()
         self.right_box = _DraggableBox("right_box", "ESTADO / RESPALDO", self.canvas_area)
         desc = QLabel("Guardá estado para fijar cambios o copiá JSON/código.")
         desc.setWordWrap(True)
@@ -1412,6 +1576,7 @@ class TuningPanel(QFrame):
         "b7": self.b7,
         "b5": self.b5,
         "b6": self.b6,
+        "b8": self.b8,
         "right_box": self.right_box,
         }
         for key, bx in self._boxes.items():
@@ -1484,18 +1649,21 @@ class TuningPanel(QFrame):
         sb.setSingleStep(step)
         sb.setDecimals(3 if step < 0.01 else (2 if step < 0.1 else 1))
         sb.setValue(float(val))
-        sb.setFixedWidth(76)
+        sb.setFixedSize(78, 24)
         return sb
 
     def _on_corner_params_changed(self, *args):
         cfg = self.main_win.layout_cfg
-        cfg["corners"] = [
+        new_corners = [
             float(self.sp_corner_dx.value()),
             float(self.sp_corner_dy.value()),
             float(self.sp_corner_len.value()),
             float(self.sp_corner_sep_x.value()),
             float(self.sp_corner_sep_y.value()),
         ]
+        cfg["corners"] = new_corners
+        ori = str(cfg.get("orientation", "horizontal") or "horizontal").lower()
+        cfg.setdefault("orient_layouts", {}).setdefault(ori, {})["corners"] = list(new_corners)
         save_layout_file_atomic(cfg)
         if hasattr(self.main_win, "canvas"):
             self.main_win.canvas.update()
@@ -1947,8 +2115,6 @@ class E46HudCanvas(QWidget):
         gap_y = float(st.get("panel_gap_y", 8.0))
         h_scale = float(st.get("panel_height_scale", 0.88))
 
-        ori = str(cfg.get("orientation", "vertical") or "vertical")
-        ori = str(cfg.get("orientation", "horizontal") or "horizontal")
         ori = str(cfg.get("orientation", "horizontal") or "horizontal")
         hero_ratio = float(st.get("hero_ratio", 0.50))
 
@@ -1973,6 +2139,8 @@ class E46HudCanvas(QWidget):
             _by_raw = float(b_pos[1]) if len(b_pos) > 1 else 0.53
             eff_bs = max(0.50, min(2.40, float(st.get("banner_scale", 1.0))))
             banner_h = max(22.0, 54.0 * eff_bs)
+
+            # Banner: coordenadas ABSOLUTAS de la ventana (no atadas a full_h ni a los paneles)
             _base_x = rx if "rx" in locals() else (m + 12.0)
             _right_limit = w - m
             _min_w = max(140.0, 220.0 * eff_bs)
@@ -1980,21 +2148,22 @@ class E46HudCanvas(QWidget):
             _tx = max(0.0, min(1.0, _bx_raw))
             banner_x = _base_x + _tx * _x_span
             banner_w = max(140.0, (_right_limit - banner_x) * min(1.15, max(0.55, 0.75 + 0.30 * eff_bs)))
-            _y_min = top_y + 24.0
-            _y_max = max(_y_min + 30.0, top_y + full_h - 140.0)
-            _ty = max(0.0, min(1.0, (_by_raw - 0.05) / 0.91))
-            banner_y = _y_min + _ty * (_y_max - _y_min)
+
+            # Y: libre en TODA la ventana. b_pos[1] = 0 -> arriba, 1 -> abajo de todo.
+            banner_y = max(0.0, min(float(h) - banner_h - 4.0, _by_raw * float(h)))
+
             banner_rect = QRectF(banner_x, banner_y, banner_w, banner_h)
             st_banner = dict(st)
             st_banner["banner_scale"] = eff_bs
             self._draw_phase_banner(p, banner_rect, st_banner, x_override=banner_x + 8.0, y_override=banner_y + 2.0)
-            bars_y = min(banner_rect.bottom() + 14.0 * eff_bs, banner_y + (44.0 * eff_bs) + 10.0)
+            bars_y = banner_rect.bottom() + 6.0
             _bars_x = banner_x + 4.0
             _max_avail_w = max(120.0, (float(w) - float(m) - 10.0) - _bars_x)
             _desired_w = max(140.0, banner_w - 12.0)
             _bars_w = min(_desired_w, _max_avail_w)
             self._draw_banner_phase_bars(p, _bars_x, bars_y, _bars_w)
 
+            # panels_top FIJO (no depende del banner)
             panels_top = top_y + 92.0 + gap_y
             panels_h = max(140.0, full_h - (panels_top - top_y))
             shrink_y = max(0.0, min(0.35, float(st.get("hud_shrink_y", 0.0))))
@@ -2410,7 +2579,11 @@ class E46HudCanvas(QWidget):
         _ori_cfg = str(self.main_win.layout_cfg.get("orientation", "horizontal") or "horizontal").lower()
         _is_horiz = (_ori_cfg == "horizontal" and self.width() > self.height() * 1.15)
 
-        crn = self.main_win.layout_cfg.get("corners", [0.0, 0.0, 18.0, 0.0, 0.0])
+        _ori_key = str(self.main_win.layout_cfg.get("orientation", "horizontal") or "horizontal").lower()
+        _ori_layout = self.main_win.layout_cfg.get("orient_layouts", {}).get(_ori_key, {})
+        crn = _ori_layout.get("corners") if isinstance(_ori_layout, dict) else None
+        if not isinstance(crn, (list, tuple)) or len(crn) < 5:
+            crn = self.main_win.layout_cfg.get("corners", [0.0, 0.0, 18.0, 0.0, 0.0])
         if not isinstance(crn, (list, tuple)) or len(crn) < 5:
             crn = [0.0, 0.0, 18.0, 0.0, 0.0]
         c_dx, c_dy, c_len, c_sx, c_sy = (
@@ -2498,6 +2671,8 @@ class E46HudCanvas(QWidget):
             bc = COLOR_YELLOW
         elif "EN LÍNEA" in st_txt:
             bc = COLOR_GREEN
+        elif "ESPERANDO IGNICIÓN" in st_txt:
+            bc = COLOR_YELLOW
         elif "ERROR" in st_txt or "RECONECTANDO" in st_txt:
             bc = COLOR_YELLOW
         else:
@@ -2730,19 +2905,26 @@ class E46HudCanvas(QWidget):
         inner = QRectF(r.left() + pad_x, top, r.width() - pad_x * 2.0, r.bottom() - top - 6)
         if inner.height() < 14:
             return
-        ml = max(2, int(inner.height() // 14))
-        lines = list(self.op_log)[-ml:]
-        rh = inner.height() / max(1, len(lines))
-        p.setFont(pick_font_px(_LOADED_MONO, max(8, min(11, int(rh * 0.68)))))
+
+        # --- Fuente fija: no se achica con la cantidad de líneas ---
+        # Altura fija por línea (en px). Ajustá LOG_LINE_H si querés más/menos líneas visibles.
+        LOG_LINE_H = 15.0
+        ml = max(2, int(inner.height() // LOG_LINE_H))
+        lines = list(self.op_log)[-ml:]  # las más recientes
+
+        # Siempre dibujamos desde abajo hacia arriba, las más nuevas al final
+        # y las viejas desaparecen por arriba
+        y_top = inner.bottom() - len(lines) * LOG_LINE_H
+        p.setFont(pick_font_px(_LOADED_MONO, 9.5))  # fuente fija
         for i, (ts, lvl, msg) in enumerate(lines):
-            y = inner.top() + i * rh
+            y = y_top + i * LOG_LINE_H
             c = COLOR_GREEN if lvl == "OK" else (COLOR_ORANGE if lvl == "WARN" else COLOR_CYAN)
             p.setPen(QPen(COLOR_TEXT_DIM))
-            p.drawText(QRectF(inner.left(), y, 72, rh), Qt.AlignLeft | Qt.AlignVCenter, f"[{ts}]")
+            p.drawText(QRectF(inner.left(), y, 72, LOG_LINE_H), Qt.AlignLeft | Qt.AlignVCenter, f"[{ts}]")
             p.setPen(QPen(c))
-            p.drawText(QRectF(inner.left() + 74, y, 42, rh), Qt.AlignLeft | Qt.AlignVCenter, lvl)
+            p.drawText(QRectF(inner.left() + 74, y, 42, LOG_LINE_H), Qt.AlignLeft | Qt.AlignVCenter, lvl)
             p.setPen(QPen(COLOR_TEXT))
-            p.drawText(QRectF(inner.left() + 118, y, inner.width() - 118, rh), Qt.AlignLeft | Qt.AlignVCenter, msg)
+            p.drawText(QRectF(inner.left() + 118, y, inner.width() - 118, LOG_LINE_H), Qt.AlignLeft | Qt.AlignVCenter, msg)
 
     def _topo(self, p, r, st=None):
         st = st or {}
@@ -2997,7 +3179,7 @@ class MainWindow(QMainWindow):
         self.topbar.btn_tune.setChecked(bool(state))
         self.topbar.btn_tune.blockSignals(False)
 
-    _ORIENT_KEYS = ("style", "groups", "callouts", "topbar", "banner", "win_geom")
+    _ORIENT_KEYS = ("style", "groups", "callouts", "corners", "topbar", "banner", "win_geom")
 
     def _snapshot_current_orientation(self):
         cfg = self.layout_cfg
@@ -3047,6 +3229,8 @@ class MainWindow(QMainWindow):
                 self.layout_cfg["groups"] = json.loads(json.dumps(ol["groups"]))
             if isinstance(ol.get("callouts"), dict):
                 self.layout_cfg["callouts"] = json.loads(json.dumps(ol["callouts"]))
+            if isinstance(ol.get("corners"), list) and len(ol["corners"]) == 5:
+                self.layout_cfg["corners"] = list(ol["corners"])
             if isinstance(ol.get("topbar"), list) and len(ol["topbar"]) == 2:
                 self.layout_cfg["topbar"] = list(ol["topbar"])
             if isinstance(ol.get("banner"), list) and len(ol["banner"]) == 2:
@@ -3123,7 +3307,7 @@ class MainWindow(QMainWindow):
         self.canvas.push_log("OK", f"backup -> {bkp_path.name}")
 
     def toggle_skin(self):
-        order = ["default", "metaheart_y2k", "cyberpunk_2077", "arasaka"]
+        order = list(SKINS.keys())
         cur = str(self.layout_cfg.get("skin", "default") or "default")
         idx = order.index(cur) if cur in order else 0
         nxt = order[(idx + 1) % len(order)]
@@ -3243,14 +3427,51 @@ class MainWindow(QMainWindow):
         return json.loads(json.dumps(DEFAULT_LAYOUT))
 
     def copy_full_code(self):
-        self._sync_all_geometries()
-        save_layout_file_atomic(self.layout_cfg)
-        code_txt = Path(__file__).resolve().read_text(encoding="utf-8")
-        cb = QGuiApplication.clipboard()
-        if cb is not None:
-            cb.setText(code_txt)
-        self.tuning.lbl_copy_status.setText("Código completo copiado al portapapeles.")
-        self.canvas.push_log("OK", "código completo copiado")
+        import shutil, subprocess, tempfile
+        try:
+            if hasattr(self, "_sync_all_geometries"):
+                self._sync_all_geometries()
+            save_layout_file_atomic(self.layout_cfg)
+            src_path = Path(__file__).resolve()
+            code_txt = src_path.read_text(encoding="utf-8")
+
+            copied_ok = False
+            cb = QGuiApplication.clipboard()
+            if cb is not None:
+                cb.clear()
+                cb.setText(code_txt)
+                QGuiApplication.processEvents()
+                if cb.text():
+                    copied_ok = True
+
+            if not copied_ok:
+                for cmd in (["wl-copy"], ["xclip", "-selection", "clipboard"], ["xsel", "--clipboard", "--input"]):
+                    if shutil.which(cmd[0]):
+                        res = subprocess.run(cmd, input=code_txt, text=True, timeout=5)
+                        if res.returncode == 0:
+                            copied_ok = True
+                            break
+
+            if copied_ok:
+                status_msg = f"Código completo copiado ({len(code_txt)} chars)."
+                log_msg = "código completo copiado"
+                lvl = "OK"
+            else:
+                fb_path = Path(tempfile.gettempdir()) / "e46_monitor_full_code.py"
+                fb_path.write_text(code_txt, encoding="utf-8")
+                status_msg = f"Portapapeles ocupado; guardado en {fb_path}"
+                log_msg = f"código guardado en {fb_path.name}"
+                lvl = "WARN"
+
+            if hasattr(self, "tuning") and hasattr(self.tuning, "lbl_copy_status"):
+                self.tuning.lbl_copy_status.setText(status_msg)
+            if hasattr(self, "canvas") and hasattr(self.canvas, "push_log"):
+                self.canvas.push_log(lvl, log_msg)
+        except Exception as exc:
+            if hasattr(self, "tuning") and hasattr(self.tuning, "lbl_copy_status"):
+                self.tuning.lbl_copy_status.setText(f"Error al copiar código: {exc}")
+            if hasattr(self, "canvas") and hasattr(self.canvas, "push_log"):
+                self.canvas.push_log("WARN", f"error al copiar código: {exc}")
 
     def _position_mw_controls(self):
         if hasattr(self, "_mw_win_controls"):
@@ -3271,18 +3492,144 @@ class MainWindow(QMainWindow):
         if c is not None:
             c.update()
 
+    def _skin_dialog_qss(self) -> str:
+        sk = get_active_skin(getattr(self, "layout_cfg", {}))
+        bg_top = sk.get("bg_top", "#070c14")
+        bg_bot = sk.get("bg_bot", "#0b1320")
+        panel_bg = sk.get("panel_bg", "rgba(10, 18, 30, 225)")
+        border = sk.get("panel_border", "rgba(0, 240, 255, 130)")
+        acc1 = sk.get("accent_primary", "#00f0ff")
+        acc2 = sk.get("accent_secondary", "#ff9114")
+        txt = sk.get("text_main", "#e8f4fc")
+        muted = sk.get("text_muted", "#8fb2c9")
+        return f"""
+            QDialog {{
+                background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 {bg_top}, stop:1 {bg_bot});
+                color: {txt};
+                border: 2px solid {border};
+            }}
+            QLabel#titleLbl {{
+                color: {acc1};
+                font-size: 13px;
+                font-weight: bold;
+                letter-spacing: 1px;
+            }}
+            QLabel#bodyLbl {{
+                color: {txt};
+                font-size: 12px;
+            }}
+            QLabel#subLbl {{
+                color: {muted};
+                font-size: 11px;
+            }}
+            QPushButton#btnYes {{
+                background-color: {panel_bg};
+                color: {acc1};
+                border: 1px solid {acc1};
+                padding: 6px 16px;
+                font-weight: bold;
+            }}
+            QPushButton#btnYes:hover {{
+                background-color: {acc1};
+                color: {bg_top};
+            }}
+            QPushButton#btnNo {{
+                background-color: {panel_bg};
+                color: {acc2};
+                border: 1px solid {acc2};
+                padding: 6px 16px;
+                font-weight: bold;
+            }}
+            QPushButton#btnNo:hover {{
+                background-color: {acc2};
+                color: {bg_top};
+            }}
+            QFileDialog {{
+                background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 {bg_top}, stop:1 {bg_bot});
+                color: {txt};
+            }}
+            QFileDialog QWidget {{
+                background-color: {panel_bg};
+                color: {txt};
+                border: 1px solid {border};
+            }}
+            QFileDialog QPushButton {{
+                background-color: {panel_bg};
+                color: {acc1};
+                border: 1px solid {acc1};
+                padding: 5px 12px;
+                font-weight: bold;
+            }}
+            QFileDialog QPushButton:hover {{
+                background-color: {acc1};
+                color: {bg_top};
+            }}
+            QFileDialog QLineEdit, QFileDialog QComboBox {{
+                background-color: {bg_top};
+                color: {txt};
+                border: 1px solid {border};
+                padding: 3px 6px;
+            }}
+        """
+
     def _on_create_appimage_clicked(self):
-        box = QMessageBox(self)
-        box.setWindowTitle("FORJA APPIMAGE // K-LINE")
-        box.setText("¿Querés crear/actualizar el AppImage ahora?")
-        box.setInformativeText("Se abrirá una terminal para ejecutar build_appimage.sh y cerrará sola al terminar.")
-        btn_yes = box.addButton("Sí", QMessageBox.YesRole)
-        btn_no = box.addButton("No", QMessageBox.NoRole)
-        box.setDefaultButton(btn_no)
-        box.exec()
-        if box.clickedButton() != btn_yes:
+        from PySide6.QtWidgets import QDialog, QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QFileDialog
+
+        dlg = QDialog(self)
+        dlg.setWindowFlags(Qt.Dialog | Qt.FramelessWindowHint)
+        dlg.setWindowTitle("FORJA APPIMAGE // K-LINE")
+        dlg.setModal(True)
+        dlg.setMinimumWidth(420)
+        dlg.setStyleSheet(self._skin_dialog_qss())
+
+        lay = QVBoxLayout(dlg)
+        lbl_t = QLabel("FORJA APPIMAGE // K-LINE")
+        lbl_t.setObjectName("titleLbl")
+        lbl_q = QLabel("¿Querés crear/actualizar el AppImage ahora?")
+        lbl_q.setObjectName("bodyLbl")
+        lbl_s = QLabel("Si elegís Sí, vas a poder elegir la carpeta de destino con el tema activo.")
+        lbl_s.setObjectName("subLbl")
+        lbl_s.setWordWrap(True)
+
+        lay.addWidget(lbl_t)
+        lay.addWidget(lbl_q)
+        lay.addWidget(lbl_s)
+
+        btn_row = QHBoxLayout()
+        btn_row.addStretch(1)
+        btn_yes = QPushButton("Sí")
+        btn_yes.setObjectName("btnYes")
+        btn_no = QPushButton("No")
+        btn_no.setObjectName("btnNo")
+        btn_no.setDefault(True)
+        btn_row.addWidget(btn_yes)
+        btn_row.addWidget(btn_no)
+        lay.addLayout(btn_row)
+
+        choice = {"confirmed": False}
+        btn_yes.clicked.connect(lambda: (choice.update(confirmed=True), dlg.accept()))
+        btn_no.clicked.connect(dlg.reject)
+        dlg.exec()
+
+        if not choice["confirmed"]:
             self._push_op_log("WARN", "FORJA APPIMAGE // Cancelada por operador")
             return
+
+        default_dir = str(Path.home() / "Escritorio")
+        if not Path(default_dir).is_dir():
+            default_dir = str(Path.home())
+
+        f_dlg = QFileDialog(self, "Elegir carpeta destino del AppImage", default_dir)
+        f_dlg.setOption(QFileDialog.DontUseNativeDialog, True)
+        f_dlg.setFileMode(QFileDialog.Directory)
+        f_dlg.setOption(QFileDialog.ShowDirsOnly, True)
+        f_dlg.setStyleSheet(self._skin_dialog_qss())
+        if not f_dlg.exec() or not f_dlg.selectedFiles():
+            self._push_op_log("WARN", "FORJA APPIMAGE // Selección de ruta cancelada")
+            return
+
+        target_dir = f_dlg.selectedFiles()[0]
+        self._push_op_log("OK", f"FORJA APPIMAGE // Destino: {target_dir}")
 
         script_path = Path.home() / "e46_monitor_v1.0/build_appimage.sh"
         if not script_path.is_file():
@@ -3302,6 +3649,7 @@ class MainWindow(QMainWindow):
 
         cmd_body = (
             f"export PATH={shlex.quote(local_bin)}:\"$PATH\"; "
+            f"export E46_APPIMAGE_OUT_DIR={shlex.quote(target_dir)} DEST_DIR={shlex.quote(target_dir)}; "
             f"cd {shlex.quote(str(script_path.parent))} && "
             f"{shlex.quote(str(script_path))}; "
             f"__rc=$?; echo $__rc > {shlex.quote(str(rc_file))}; exit $__rc"
@@ -3324,6 +3672,8 @@ class MainWindow(QMainWindow):
 
         env = os.environ.copy()
         env["PATH"] = local_bin + os.pathsep + env.get("PATH", "")
+        env["E46_APPIMAGE_OUT_DIR"] = target_dir
+        env["DEST_DIR"] = target_dir
 
         try:
             if launched_argv is not None:
